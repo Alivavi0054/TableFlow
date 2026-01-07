@@ -1,0 +1,34 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-RestaurantServiceApplication<restaurant-service-demo>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "az.developia.restaurantservice.RestaurantServiceApplication",
+            "projectName": "restaurant-service-demo",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-BookshoppingApplication<bookshopping>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "az.fullstack.bookshopping.BookshoppingApplication",
+            "projectName": "bookshopping",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-RestaurantServiceApplication<bookshopping>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "az.developia.restaurantservice.RestaurantServiceApplication",
+            "projectName": "bookshopping",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
