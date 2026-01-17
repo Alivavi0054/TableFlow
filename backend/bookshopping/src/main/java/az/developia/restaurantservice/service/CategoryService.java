@@ -2,7 +2,10 @@ package az.developia.restaurantservice.service;
 
 import az.developia.restaurantservice.entity.CategoryEntity;
 import az.developia.restaurantservice.exception.CustomException;
+import az.developia.restaurantservice.mapper.CategoryMapper;
 import az.developia.restaurantservice.repository.CategoryRepository;
+import az.developia.restaurantservice.request.AddCategoryRequest;
+import az.developia.restaurantservice.response.CategoryResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -14,28 +17,29 @@ public class CategoryService {
 
     private final CategoryRepository categoryRepository;
 
-    public List<CategoryEntity> getAllCategories() {
-        return categoryRepository.findAll();
+    public CategoryResponse addCategory(AddCategoryRequest request) {
+        CategoryEntity entity = new CategoryEntity();
+        entity.setName(request.getName());
+        entity = categoryRepository.save(entity);
+        return CategoryMapper.toDTO(entity);
     }
 
-    public CategoryEntity getCategoryById(Long id) {
-        return categoryRepository.findById(id)
+    public CategoryResponse updateCategory(Long id, AddCategoryRequest request) {
+        CategoryEntity entity = categoryRepository.findById(id)
                 .orElseThrow(() -> new CustomException("Category not found", "Not Found", 404));
-    }
-
-    public CategoryEntity createCategory(CategoryEntity category) {
-        return categoryRepository.save(category);
-    }
-
-    public CategoryEntity updateCategory(Long id, CategoryEntity categoryDetails) {
-        CategoryEntity category = getCategoryById(id);
-        category.setName(categoryDetails.getName());
-        category.setDescription(categoryDetails.getDescription());
-        return categoryRepository.save(category);
+        entity.setName(request.getName());
+        entity = categoryRepository.save(entity);
+        return CategoryMapper.toDTO(entity);
     }
 
     public void deleteCategory(Long id) {
-        CategoryEntity category = getCategoryById(id);
-        categoryRepository.delete(category);
+        if (!categoryRepository.existsById(id)) {
+            throw new CustomException("Category not found", "Not Found", 404);
+        }
+        categoryRepository.deleteById(id);
+    }
+
+    public List<CategoryResponse> findAll() {
+        return CategoryMapper.toDTOList(categoryRepository.findAll());
     }
 }

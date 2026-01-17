@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+        .header {
+            background-color: #ffffff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+        .logout {
+            cursor: pointer;
+            font-size: 18px;
+            color: #e74c3c;
+        }
+        .logout:hover {
+            color: #c0392b;
+        }
+        .container {
+            padding: 30px;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        .tab {
+            padding: 10px 20px;
+            background: #ddd;
+            cursor: pointer;
+            border: none;
+            margin-right: 5px;
+        }
+        .tab.active {
+            background: #4a90e2;
+            color: white;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #f4f4f4;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 8px 16px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #357abd;
+        }
+        .delete-btn {
+            background: #e74c3c;
+        }
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Restaurant Admin</div>
+        <div class="logout" onclick="logout()"><i class="fa-solid fa-sign-out-alt"></i> Logout</div>
+    </div>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('categories')">Categories</button>
+            <button class="tab" onclick="showTab('menu')">Menu Items</button>
+            <button class="tab" onclick="showTab('waiters')">Waiters</button>
+        </div>
+        <div id="categories" class="tab-content active">
+            <h2>Categories</h2>
+            <div id="categoryForm">
+                <div class="form-group">
+                    <label>Name:</label>
+                    <input type="text" id="categoryName">
+                </div>
+                <button onclick="addCategory()">Add Category</button>
+            </div>
+            <table id="categoryTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div id="menu" class="tab-content">
+            <h2>Menu Items</h2>
+            <div id="menuForm">
+                <div class="form-group">
+                    <label>Name:</label>
+                    <input type="text" id="menuName">
+                </div>
+                <div class="form-group">
+                    <label>Description:</label>
+                    <input type="text" id="menuDescription">
+                </div>
+                <div class="form-group">
+                    <label>Price:</label>
+                    <input type="number" step="0.01" id="menuPrice">
+                </div>
+                <div class="form-group">
+                    <label>Category:</label>
+                    <select id="menuCategory"></select>
+                </div>
+                <button onclick="addMenuItem()">Add Menu Item</button>
+            </div>
+            <div class="form-group">
+                <label>Search Name:</label>
+                <input type="text" id="searchName" onkeyup="loadMenuItems()">
+            </div>
+            <table id="menuTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th>Category</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div id="waiters" class="tab-content">
+            <h2>Waiters</h2>
+            <div id="waiterForm">
+                <div class="form-group">
+                    <label>Username:</label>
+                    <input type="text" id="waiterUsername">
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="waiterPassword">
+                </div>
+                <div class="form-group">
+                    <label>Name:</label>
+                    <input type="text" id="waiterName">
+                </div>
+                <button onclick="addWaiter()">Add Waiter</button>
+            </div>
+            <div class="form-group">
+                <label>Search Name:</label>
+                <input type="text" id="searchWaiter" onkeyup="loadWaiters()">
+            </div>
+            <table id="waiterTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Name</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        const token = localStorage.getItem("accessToken");
+        if (!token) {
+            window.location.href = "login.html";
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelector(`button[onclick="showTab('${tabName}')"]`).classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+            if (tabName === 'categories') loadCategories();
+            if (tabName === 'menu') { loadCategoriesForMenu(); loadMenuItems(); }
+            if (tabName === 'waiters') loadWaiters();
+        }
+
+        async function apiCall(url, options = {}) {
+            options.headers = { ...options.headers, 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' };
+            const response = await fetch(url, options);
+            if (response.status === 401) {
+                logout();
+            }
+            return response;
+        }
+
+        // Categories
+        async function loadCategories() {
+            const response = await apiCall('http://localhost:8080/api/categories');
+            const categories = await response.json();
+            const tbody = document.querySelector('#categoryTable tbody');
+            tbody.innerHTML = '';
+            categories.forEach(cat => {
+                const row = `<tr>
+                    <td>${cat.id}</td>
+                    <td>${cat.name}</td>
+                    <td><button class="delete-btn" onclick="deleteCategory(${cat.id})">Delete</button></td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        async function addCategory() {
+            const name = document.getElementById('categoryName').value;
+            const response = await apiCall('http://localhost:8080/api/categories', {
+                method: 'POST',
+                body: JSON.stringify({ name })
+            });
+            if (response.ok) {
+                document.getElementById('categoryName').value = '';
+                loadCategories();
+            }
+        }
+
+        async function deleteCategory(id) {
+            await apiCall(`http://localhost:8080/api/categories/${id}`, { method: 'DELETE' });
+            loadCategories();
+        }
+
+        // Menu Items
+        async function loadCategoriesForMenu() {
+            const response = await apiCall('http://localhost:8080/api/categories');
+            const categories = await response.json();
+            const select = document.getElementById('menuCategory');
+            select.innerHTML = '';
+            categories.forEach(cat => {
+                select.innerHTML += `<option value="${cat.id}">${cat.name}</option>`;
+            });
+        }
+
+        async function loadMenuItems() {
+            const name = document.getElementById('searchName').value;
+            const response = await apiCall(`http://localhost:8080/api/menu-items?name=${name}`);
+            const page = await response.json();
+            const tbody = document.querySelector('#menuTable tbody');
+            tbody.innerHTML = '';
+            page.content.forEach(item => {
+                const row = `<tr>
+                    <td>${item.id}</td>
+                    <td>${item.name}</td>
+                    <td>${item.description}</td>
+                    <td>${item.price}</td>
+                    <td>${item.categoryName}</td>
+                    <td><button class="delete-btn" onclick="deleteMenuItem(${item.id})">Delete</button></td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        async function addMenuItem() {
+            const name = document.getElementById('menuName').value;
+            const description = document.getElementById('menuDescription').value;
+            const price = document.getElementById('menuPrice').value;
+            const categoryId = document.getElementById('menuCategory').value;
+            const response = await apiCall('http://localhost:8080/api/menu-items', {
+                method: 'POST',
+                body: JSON.stringify({ name, description, price: parseFloat(price), categoryId: parseInt(categoryId) })
+            });
+            if (response.ok) {
+                document.getElementById('menuName').value = '';
+                document.getElementById('menuDescription').value = '';
+                document.getElementById('menuPrice').value = '';
+                loadMenuItems();
+            }
+        }
+
+        async function deleteMenuItem(id) {
+            await apiCall(`http://localhost:8080/api/menu-items/${id}`, { method: 'DELETE' });
+            loadMenuItems();
+        }
+
+        // Waiters
+        async function loadWaiters() {
+            const name = document.getElementById('searchWaiter').value;
+            const response = await apiCall(`http://localhost:8080/api/waiters?name=${name}`);
+            const page = await response.json();
+            const tbody = document.querySelector('#waiterTable tbody');
+            tbody.innerHTML = '';
+            page.content.forEach(waiter => {
+                const row = `<tr>
+                    <td>${waiter.id}</td>
+                    <td>${waiter.username}</td>
+                    <td>${waiter.name}</td>
+                    <td><button class="delete-btn" onclick="deleteWaiter(${waiter.id})">Delete</button></td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        async function addWaiter() {
+            const username = document.getElementById('waiterUsername').value;
+            const password = document.getElementById('waiterPassword').value;
+            const name = document.getElementById('waiterName').value;
+            const response = await apiCall('http://localhost:8080/api/waiters', {
+                method: 'POST',
+                body: JSON.stringify({ username, password, name })
+            });
+            if (response.ok) {
+                document.getElementById('waiterUsername').value = '';
+                document.getElementById('waiterPassword').value = '';
+                document.getElementById('waiterName').value = '';
+                loadWaiters();
+            }
+        }
+
+        async function deleteWaiter(id) {
+            await apiCall(`http://localhost:8080/api/waiters/${id}`, { method: 'DELETE' });
+            loadWaiters();
+        }
+
+        // Load initial data
+        loadCategories();
+    </script>
+</body>
+</html>

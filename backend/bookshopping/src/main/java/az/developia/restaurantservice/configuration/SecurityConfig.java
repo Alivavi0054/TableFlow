@@ -30,8 +30,9 @@ public class SecurityConfig {
                         .requestMatchers(permitAllUrls).permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/customers").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/files/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/categories/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/menu-items/**").permitAll()
                         .anyRequest().authenticated())
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .userDetailsService(userDetailsService);
@@ -56,7 +57,18 @@ public class SecurityConfig {
 
     static String[] permitAllUrls = {
             "/",
+            "/index.html",
+            "/admin.html",
+            "/waiter.html",
             "/api/v1/auth/**",
+            "/v2/api-docs",
+            "/v3/api-docs",
+            "/v3/api-docs/**",
+            "/swagger-resources",
+            "/swagger-resources/**",
+            "/configuration/ui",
+            "/swagger-ui/**",
+            "/swagger-ui.html",
             "/h2-console/**"
     };
 }

@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-RestaurantServiceApplication<restaurant-service-demo>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "az.developia.restaurantservice.RestaurantServiceApplication",
+            "projectName": "restaurant-service-demo",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
