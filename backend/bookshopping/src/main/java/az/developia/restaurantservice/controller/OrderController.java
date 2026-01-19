@@ -2,6 +2,7 @@ package az.developia.restaurantservice.controller;
 
 import az.developia.restaurantservice.entity.OrderEntity;
 import az.developia.restaurantservice.request.AddOrderItemRequest;
+import az.developia.restaurantservice.request.CreateOrderRequest;
 import az.developia.restaurantservice.request.UpdateOrderStatusRequest;
 import az.developia.restaurantservice.response.OrderResponse;
 import az.developia.restaurantservice.service.OrderService;
@@ -27,9 +28,9 @@ public class OrderController {
 
     @PostMapping
     @PreAuthorize("hasRole('WAITER') or hasRole('ADMIN')")
-    @Operation(summary = "Create a new order")
-    public OrderResponse createOrder() {
-        return orderService.createOrder();
+    @Operation(summary = "Create a new order with table assignment")
+    public OrderResponse createOrder(@RequestBody @Valid CreateOrderRequest request) {
+        return orderService.createOrder(request.getTableId());
     }
 
     @PostMapping("/{orderId}/items")

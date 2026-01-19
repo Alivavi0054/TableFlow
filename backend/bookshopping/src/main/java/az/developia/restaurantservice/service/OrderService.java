@@ -10,6 +10,7 @@ import az.developia.restaurantservice.request.AddOrderItemRequest;
 import az.developia.restaurantservice.request.UpdateOrderStatusRequest;
 import az.developia.restaurantservice.response.OrderItemResponse;
 import az.developia.restaurantservice.response.OrderResponse;
+import az.developia.restaurantservice.response.TableResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -32,12 +33,15 @@ public class OrderService {
     private final OrderItemRepository orderItemRepository;
     private final MenuItemRepository menuItemRepository;
     private final UserRepository userRepository;
+    private final TableService tableService;
 
     @Transactional
-    public OrderResponse createOrder() {
+    public OrderResponse createOrder(Long tableId) {
         UserEntity waiter = getCurrentWaiter();
+        TableEntity table = tableService.getTableById(tableId);
         OrderEntity order = new OrderEntity();
         order.setWaiter(waiter);
+        order.setTable(table);
         order.setStatus(OrderEntity.OrderStatus.CREATED);
         order.setTotalAmount(BigDecimal.ZERO);
         order = orderRepository.save(order);
@@ -116,6 +120,16 @@ public class OrderService {
         OrderResponse response = new OrderResponse();
         response.setId(order.getId());
         response.setWaiterUsername(order.getWaiter().getUsername());
+        if (order.getTable() != null) {
+            TableResponse tableResponse = new TableResponse();
+            tableResponse.setId(order.getTable().getId());
+            tableResponse.setTableNumber(order.getTable().getTableNumber());
+            tableResponse.setCapacity(order.getTable().getCapacity());
+            tableResponse.setAvailable(order.getTable().getAvailable());
+            tableResponse.setCreatedAt(order.getTable().getCreatedAt());
+            tableResponse.setUpdatedAt(order.getTable().getUpdatedAt());
+            response.setTable(tableResponse);
+        }
         response.setCreatedAt(order.getCreatedAt());
         response.setTotalAmount(order.getTotalAmount());
         response.setStatus(order.getStatus());

@@ -26,21 +26,21 @@ public class MenuItemController {
     private final MenuItemService menuItemService;
 
     @PostMapping
-    @PreAuthorize("hasRole('RESTAURANT_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADD_PRODUCT')")
     @Operation(summary = "Add a new menu item")
     public MenuItemResponse addMenuItem(@RequestBody @Valid AddMenuItemRequest request) {
         return menuItemService.addMenuItem(request);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('RESTAURANT_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADD_PRODUCT')")
     @Operation(summary = "Update menu item")
     public MenuItemResponse updateMenuItem(@PathVariable Long id, @RequestBody @Valid UpdateMenuItemRequest request) {
         return menuItemService.updateMenuItem(id, request);
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('RESTAURANT_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADD_PRODUCT')")
     @Operation(summary = "Delete menu item")
     public MessageResponse deleteMenuItem(@PathVariable Long id) {
         menuItemService.deleteMenuItem(id);

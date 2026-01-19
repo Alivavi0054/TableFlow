@@ -12,6 +12,7 @@ public class OrderResponse {
 
     private Long id;
     private String waiterUsername;
+    private TableResponse table;
     private LocalDateTime createdAt;
     private BigDecimal totalAmount;
     private OrderEntity.OrderStatus status;

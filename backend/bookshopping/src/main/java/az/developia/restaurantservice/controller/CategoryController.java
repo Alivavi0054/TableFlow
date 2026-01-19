@@ -21,21 +21,21 @@ public class CategoryController {
     private final CategoryService categoryService;
 
     @PostMapping
-    @PreAuthorize("hasRole('RESTAURANT_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADD_PRODUCT')")
     @Operation(summary = "Add a new category")
     public CategoryResponse addCategory(@RequestBody @Valid AddCategoryRequest request) {
         return categoryService.addCategory(request);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('RESTAURANT_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADD_PRODUCT')")
     @Operation(summary = "Update category")
     public CategoryResponse updateCategory(@PathVariable Long id, @RequestBody @Valid AddCategoryRequest request) {
         return categoryService.updateCategory(id, request);
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('RESTAURANT_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADD_PRODUCT')")
     @Operation(summary = "Delete category")
     public MessageResponse deleteCategory(@PathVariable Long id) {
         categoryService.deleteCategory(id);

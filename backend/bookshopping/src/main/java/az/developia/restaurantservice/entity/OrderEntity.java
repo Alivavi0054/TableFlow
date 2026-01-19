@@ -24,6 +24,10 @@ public class OrderEntity {
     @JoinColumn(name = "waiter_id")
     private UserEntity waiter;
 
+    @ManyToOne
+    @JoinColumn(name = "table_id")
+    private TableEntity table;
+
     private LocalDateTime createdAt;
     private BigDecimal totalAmount;
 
