@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Müştəri qeydiyyatı</title>
+
+        <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .register-box {
+            background-color: #ffffff;
+            padding: 30px;
+            width: 360px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .register-box h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .register-box input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .register-box input:focus {
+            outline: none;
+            border-color: #4a90e2;
+        }
+
+        .register-box button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4a90e2;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .register-box button:hover {
+            background-color: #357abd;
+        }
+
+        .register-box a {
+            display: block;
+            margin-top: 12px;
+            text-decoration: none;
+            color: #4a90e2;
+            font-size: 14px;
+        }
+
+        .register-box a:hover {
+            text-decoration: underline;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Müştəri qeydiyyatı</h1>
+
+    <input type="text" id="name" placeholder="Ad"><br><br>
+    <input type="text" id="surname" placeholder="Soyad"><br><br>
+    <input type="email" id="email" placeholder="Email"><br><br>
+    <input type="tel" id="phone" placeholder="Telefon nömrəsi"><br><br>
+    <input type="date" id="birthday" placeholder="Doğum tarixi"><br><br>
+    <input type="text" id="username" placeholder="İstifadəçi adı"><br><br>
+    <input type="password" id="password" placeholder="Şifrə"><br><br>
+
+    <button onclick="register()">Qeydiyyat et</button>
+    <a href="login.html">Giriş et</a>
+
+    <div id="result"></div>
+    
+    <script>
+        async function register() {
+            const name = document.getElementById("name").value;
+            const surname = document.getElementById("surname").value;
+            const email = document.getElementById("email").value;
+            const phone = document.getElementById("phone").value;
+            const birthday = document.getElementById("birthday").value;
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            const request = {
+                "name": name,
+                "surname": surname,
+                "email": email,
+                "phone": phone,
+                "birthday": birthday,
+                "username": username,
+                "password": password
+            };
+
+            const response = await fetch("http://localhost:8080/api/customers", {
+                method: "POST",
+                headers: {"Content-Type" : "application/json"},
+                body: JSON.stringify(request)
+            });
+
+            const data = await response.json();
+
+            if(response.ok) {
+                document.getElementById("result").style.color = "green";
+                document.getElementById("result").innerText = "Uğurla qeydiyyat edildi";
+            } else{
+                document.getElementById("result").style.color = "red";
+                document.getElementById("result").innerText = data.message;
+            }
+        }
+    </script>
+</body>
+</html>

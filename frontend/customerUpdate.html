@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profili Redaktə Et</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+
+        .header {
+            background-color: #ffffff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .back {
+            cursor: pointer;
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2ecc71;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #27ae60;
+        }
+
+        #result {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>Profili Redaktə Et</h2>
+        <div class="back" onclick="goBack()">Geri</div>
+    </div>
+
+    <div class="container">
+        <input type="text" id="name" placeholder="Ad"><br><br>
+        <input type="text" id="surname" placeholder="Soyad"><br><br>
+        <input type="email" id="email" placeholder="Email"><br><br>
+        <input type="tel" id="phone" placeholder="Telefon nömrəsi"><br><br>
+        <input type="date" id="birthday" placeholder="Doğum tarixi"><br><br>
+        <input type="text" id="username" placeholder="İstifadəçi adı"><br><br>
+
+        <button onclick="updateProfile()">Yadda saxla</button>
+    </div>
+
+    <div id="result"></div>
+    
+
+    <script>
+        const token = localStorage.getItem("accessToken");
+        if(!token) {
+                window.location.href="login.html";
+        }
+
+        async function loadProfile() {
+            try {
+                const response = await fetch("http://localhost:8080/api/customers/me", {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                });
+
+                const data = await response.json();
+
+                if(!response.ok) {
+                    document.getElementById("result").innerText = data.message;
+                }
+
+            document.getElementById("name").innerText = data.name;
+            document.getElementById("surname").innerText = data.surname;
+            document.getElementById("email").innerText = data.email;
+            document.getElementById("phone").innerText = data.phone;
+            document.getElementById("birthday").innerText = data.birthday;
+            document.getElementById("username").innerText = data.username;
+            }catch(e) {
+                document.getElementById("result").innerText = "Profil məlumatlarını yükləmək mümkün olmadı";
+            }
+        }
+
+        async function updateProfile() {
+            const name = document.getElementById("name").value;
+            const surname = document.getElementById("surname").value;
+            const email = document.getElementById("email").value;
+            const phone = document.getElementById("phone").value;
+            const birthday = document.getElementById("birthday").value;
+            const username = document.getElementById("username").value;
+
+            const request = {
+                "name": name,
+                "surname": surname,
+                "email": email,
+                "phone": phone,
+                "birthday": birthday,
+                "username": username
+            };
+
+            const response = await fetch("http://localhost:8080/api/customers", {
+                method:"PUT",
+                headers: {
+                    "Content-Type" : "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                body: JSON.stringify(request)
+            });
+
+            const data = await response.json();
+
+            if(response.ok) {
+                document.getElementById("result").style.color = "green";
+                document.getElementById("result").innerText = "Uğurla redaktə edildi";
+            } else{
+                document.getElementById("result").style.color = "red";
+                document.getElementById("result").innerText = data.message;
+            }
+        }
+
+        function goBack() {
+            window.location.href="main.html";
+        }
+
+        loadProfile();
+    </script>
+</body>
+</html>
