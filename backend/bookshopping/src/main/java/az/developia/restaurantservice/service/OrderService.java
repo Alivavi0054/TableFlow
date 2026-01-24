@@ -45,6 +45,8 @@ public class OrderService {
         order.setStatus(OrderEntity.OrderStatus.CREATED);
         order.setTotalAmount(BigDecimal.ZERO);
         order = orderRepository.save(order);
+        // Mark table as occupied
+        tableService.markTableAsOccupied(tableId);
         return mapToResponse(order);
     }
 
@@ -81,6 +83,10 @@ public class OrderService {
         }
         order.setStatus(request.getStatus());
         order = orderRepository.save(order);
+        // Mark table as available when order is completed
+        if (request.getStatus() == OrderEntity.OrderStatus.COMPLETED && order.getTable() != null) {
+            tableService.markTableAsAvailable(order.getTable().getId());
+        }
         return mapToResponse(order);
     }
 
@@ -97,12 +103,22 @@ public class OrderService {
         return entities.map(this::mapToResponse);
     }
 
+    public OrderResponse getOrderById(Long id) {
+        OrderEntity order = orderRepository.findById(id)
+                .orElseThrow(() -> new CustomException("Order not found", "Not Found", 404));
+        UserEntity waiter = getCurrentWaiter();
+        if (!order.getWaiter().getId().equals(waiter.getId())) {
+            throw new CustomException("Order does not belong to current waiter", "Forbidden", 403);
+        }
+        return mapToResponse(order);
+    }
+
     private UserEntity getCurrentWaiter() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         String username = auth.getName();
         UserEntity user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new CustomException("User not found", "Internal Server Error", 500));
-        if (!user.getRoles().stream().anyMatch(role -> "ROLE_WAITER".equals(role.getName()) || "ROLE_ADMIN".equals(role.getName()))) {
+        if (!user.getRoles().stream().anyMatch(role -> "ROLE_WAITER".equals(role.getName()) || "ROLE_RESTAURANT_ADMIN".equals(role.getName()))) {
             throw new CustomException("User is not authorized to manage orders", "Forbidden", 403);
         }
         return user;

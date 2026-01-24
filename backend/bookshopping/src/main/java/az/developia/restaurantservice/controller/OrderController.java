@@ -47,6 +47,13 @@ public class OrderController {
         return orderService.updateOrderStatus(orderId, request);
     }
 
+    @GetMapping("/{id}")
+    @PreAuthorize("hasRole('WAITER') or hasRole('ADMIN')")
+    @Operation(summary = "Get order by ID")
+    public OrderResponse getOrderById(@PathVariable Long id) {
+        return orderService.getOrderById(id);
+    }
+
     @GetMapping
     @PreAuthorize("hasRole('WAITER') or hasRole('ADMIN')")
     @Operation(summary = "Get orders for current waiter with filters")

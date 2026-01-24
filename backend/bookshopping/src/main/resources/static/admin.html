@@ -8,96 +8,173 @@
     <style>
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
         }
         .header {
-            background-color: #ffffff;
-            padding: 15px 30px;
+            background: linear-gradient(135deg, #c41e3a 0%, #8b1a2e 100%);
+            padding: 20px 30px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.2);
         }
         .logo {
-            font-size: 20px;
+            font-size: 24px;
             font-weight: bold;
-            color: #333;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
         .logout {
             cursor: pointer;
             font-size: 18px;
-            color: #e74c3c;
+            color: #fff;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.3);
         }
         .logout:hover {
-            color: #c0392b;
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+            transform: scale(1.05);
         }
         .container {
             padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
         .tabs {
             display: flex;
             margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
         }
         .tab {
-            padding: 10px 20px;
-            background: #ddd;
+            padding: 12px 24px;
+            background: rgba(0,0,0,0.05);
             cursor: pointer;
-            border: none;
-            margin-right: 5px;
+            border: 2px solid #ddd;
+            margin-right: 0;
+            border-radius: 6px;
+            color: #333;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .tab:hover {
+            background: rgba(196, 30, 58, 0.1);
+            border-color: #c41e3a;
+            transform: translateY(-2px);
         }
         .tab.active {
-            background: #4a90e2;
+            background: linear-gradient(135deg, #c41e3a 0%, #8b1a2e 100%);
             color: white;
+            border-color: #c41e3a;
         }
         .tab-content {
             display: none;
         }
         .tab-content.active {
             display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-radius: 12px;
+            border-left: 5px solid #c41e3a;
+        }
+        .section h3 {
+            color: #c41e3a;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 20px;
         }
         table {
             width: 100%;
             border-collapse: collapse;
             background: white;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
         th, td {
-            padding: 10px;
+            padding: 12px;
             text-align: left;
-            border-bottom: 1px solid #ddd;
+            border-bottom: 1px solid #e0e0e0;
         }
         th {
-            background: #f4f4f4;
+            background: linear-gradient(135deg, #c41e3a 0%, #8b1a2e 100%);
+            color: white;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #fff5f7;
         }
         .form-group {
             margin-bottom: 15px;
         }
         .form-group label {
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
         }
         .form-group input, .form-group select {
             width: 100%;
-            padding: 8px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
+            padding: 10px 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #c41e3a;
+            box-shadow: 0 0 8px rgba(196, 30, 58, 0.2);
         }
         button {
-            padding: 8px 16px;
-            background: #4a90e2;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #c41e3a 0%, #8b1a2e 100%);
             color: white;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
             cursor: pointer;
+            margin-right: 10px;
+            margin-top: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(196, 30, 58, 0.2);
         }
         button:hover {
-            background: #357abd;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+        }
+        button:active {
+            transform: translateY(0);
         }
         .delete-btn {
-            background: #e74c3c;
+            background: linear-gradient(135deg, #8b1a2e 0%, #5a0a1a 100%);
+            box-shadow: 0 2px 8px rgba(139, 26, 46, 0.2);
         }
         .delete-btn:hover {
+            box-shadow: 0 4px 12px rgba(139, 26, 46, 0.3);
+        }
+        .search-input {
+            background: white;
+            padding: 10px 12px;
+            border: 2px solid #c41e3a;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+    </style>
             background: #c0392b;
         }
     </style>

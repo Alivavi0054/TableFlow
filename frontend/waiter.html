@@ -8,83 +8,160 @@
     <style>
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
         }
         .header {
-            background-color: #ffffff;
-            padding: 15px 30px;
+            background: linear-gradient(135deg, #c41e3a 0%, #8b1a2e 100%);
+            padding: 20px 30px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.2);
         }
         .logo {
-            font-size: 20px;
+            font-size: 24px;
             font-weight: bold;
-            color: #333;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
         .logout {
             cursor: pointer;
             font-size: 18px;
-            color: #e74c3c;
+            color: #fff;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.3);
         }
         .logout:hover {
-            color: #c0392b;
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+            transform: scale(1.05);
         }
         .container {
             padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
         .section {
             background: white;
-            padding: 20px;
+            padding: 25px;
             margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-radius: 12px;
+            border-left: 5px solid #c41e3a;
+        }
+        .section h2 {
+            color: #c41e3a;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 22px;
         }
         table {
             width: 100%;
             border-collapse: collapse;
             background: white;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
         th, td {
-            padding: 10px;
+            padding: 12px;
             text-align: left;
-            border-bottom: 1px solid #ddd;
+            border-bottom: 1px solid #e0e0e0;
         }
         th {
-            background: #f4f4f4;
+            background: linear-gradient(135deg, #c41e3a 0%, #8b1a2e 100%);
+            color: white;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #fff5f7;
         }
         .form-group {
             margin-bottom: 15px;
         }
         .form-group label {
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
         }
         .form-group input, .form-group select {
             width: 100%;
-            padding: 8px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
+            padding: 10px 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #c41e3a;
+            box-shadow: 0 0 8px rgba(196, 30, 58, 0.2);
         }
         button {
-            padding: 8px 16px;
-            background: #4a90e2;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #c41e3a 0%, #8b1a2e 100%);
             color: white;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
             cursor: pointer;
-            margin-right: 5px;
+            margin-right: 10px;
+            margin-top: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(196, 30, 58, 0.2);
         }
         button:hover {
-            background: #357abd;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
         }
-        .status-created { color: orange; }
-        .status-in_progress { color: blue; }
-        .status-ready { color: green; }
-        .status-completed { color: gray; }
+        button:active {
+            transform: translateY(0);
+        }
+        #currentOrder {
+            background: linear-gradient(135deg, #fff5f7 0%, #f8f9fa 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 5px solid #7c2a4a;
+        }
+        #currentOrder h3 {
+            color: #7c2a4a;
+            margin-top: 0;
+        }
+        #currentOrder p {
+            color: #333;
+            font-weight: 500;
+        }
+        .status-created { color: #c41e3a; font-weight: bold; }
+        .status-in_progress { color: #2196f3; font-weight: bold; }
+        .status-ready { color: #4caf50; font-weight: bold; }
+        .status-completed { color: #7c2a4a; font-weight: bold; }
+        #orderItems {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            border: 2px solid #c41e3a;
+        }
+        #orderItems h4 {
+            color: #c41e3a;
+            margin-top: 0;
+        }
+        #orderItems ul {
+            list-style: none;
+            padding: 0;
+        }
+        #orderItems li {
+            padding: 8px 12px;
+            background: #f8f9fa;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            border-left: 4px solid #7c2a4a;
+        }
     </style>
 </head>
 <body>
@@ -99,6 +176,7 @@
                 <label>Select Table:</label>
                 <select id="tableSelect"></select>
             </div>
+            <div style="color: #666; font-size: 12px; margin-top: 5px;">Green = Available | Red = Occupied</div>
             <button onclick="createOrder()">Create Order</button>
             <div id="currentOrder" style="display: none;">
                 <h3>Current Order</h3>
@@ -106,7 +184,8 @@
                 <p>Table: <span id="tableName"></span></p>
                 <div class="form-group">
                     <label>Menu Item:</label>
-                    <select id="menuItemSelect"></select>
+                    <input type="text" id="menuItemSearch" placeholder="Search menu items..." onkeyup="filterMenuItems()">
+                    <select id="menuItemSelect" size="5" style="margin-top: 5px;"></select>
                 </div>
                 <div class="form-group">
                     <label>Quantity:</label>
@@ -143,6 +222,7 @@
                         <th>Status</th>
                         <th>Total</th>
                         <th>Items</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody></tbody>
@@ -152,6 +232,9 @@
     <script>
         const token = localStorage.getItem("accessToken");
         let currentOrderId = null;
+        let allMenuItems = [];
+        const ITEMS_PER_PAGE = 10;
+        let currentMenuPage = 0;
 
         if (!token) {
             window.location.href = "login.html";
@@ -172,13 +255,35 @@
         }
 
         async function loadMenuItems() {
-            const response = await apiCall('http://localhost:8080/api/menu-items');
+            const response = await apiCall('http://localhost:8080/api/menu-items?page=0&size=100');
             const page = await response.json();
+            allMenuItems = page.content || [];
+            displayMenuItems();
+        }
+
+        function displayMenuItems(filteredItems = null) {
+            const items = filteredItems || allMenuItems;
             const select = document.getElementById('menuItemSelect');
             select.innerHTML = '';
-            page.content.forEach(item => {
-                select.innerHTML += `<option value="${item.id}">${item.name} - $${item.price}</option>`;
+            items.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item.id;
+                option.textContent = `${item.name} - $${item.price}`;
+                select.appendChild(option);
             });
+        }
+
+        function filterMenuItems() {
+            const searchTerm = document.getElementById('menuItemSearch').value.toLowerCase();
+            if (!searchTerm) {
+                displayMenuItems();
+                return;
+            }
+            const filtered = allMenuItems.filter(item =>
+                item.name.toLowerCase().includes(searchTerm) ||
+                (item.category && item.category.toLowerCase().includes(searchTerm))
+            );
+            displayMenuItems(filtered);
         }
 
         async function createOrder() {
@@ -257,6 +362,22 @@
             container.innerHTML += '</ul>';
         }
 
+        async function continueOrder(orderId) {
+            const response = await apiCall(`http://localhost:8080/api/orders/${orderId}`);
+            if (response.ok) {
+                const order = await response.json();
+                currentOrderId = order.id;
+                document.getElementById('orderId').textContent = order.id;
+                document.getElementById('tableName').textContent = order.table.tableNumber;
+                document.getElementById('currentOrder').style.display = 'block';
+                displayOrderItems(order.items);
+                await loadMenuItems();
+            } else {
+                const error = await response.json().catch(()=>({message:'Failed to load order'}));
+                alert('Error: ' + (error.message || 'Failed to load order'));
+            }
+        }
+
         async function loadOrders() {
             const date = document.getElementById('filterDate').value;
             const status = document.getElementById('filterStatus').value;
@@ -273,12 +394,17 @@
                 page.content.forEach(order => {
                     const statusClass = order.status.toLowerCase();
                     const items = order.items.map(item => `${item.menuItemName} x${item.quantity}`).join(', ');
+                    let actions = '';
+                    if (order.status === 'CREATED') {
+                        actions = `<button onclick="continueOrder(${order.id})">Continue</button>`;
+                    }
                     const row = `<tr>
                         <td>${order.id}</td>
                         <td>${new Date(order.createdAt).toLocaleDateString()}</td>
                         <td class="status-${statusClass}">${order.status}</td>
                         <td>$${order.totalAmount}</td>
                         <td>${items}</td>
+                        <td>${actions}</td>
                     </tr>`;
                     tbody.innerHTML += row;
                 });
@@ -293,7 +419,12 @@
                 const select = document.getElementById('tableSelect');
                 select.innerHTML = '<option value="">Select a table...</option>';
                 tables.forEach(table => {
-                    select.innerHTML += `<option value="${table.id}">${table.tableNumber} (${table.capacity} seats)</option>`;
+                    const option = document.createElement('option');
+                    option.value = table.id;
+                    option.style.backgroundColor = table.available ? '#90EE90' : '#FFB6C6';
+                    option.style.color = '#000';
+                    option.textContent = `Table ${table.tableNumber} (${table.capacity} seats) - ${table.available ? 'Available' : 'Occupied'}`;
+                    select.appendChild(option);
                 });
             } else {
                 alert('Error loading tables');
