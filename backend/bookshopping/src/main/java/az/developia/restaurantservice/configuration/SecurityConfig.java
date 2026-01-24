@@ -58,6 +58,7 @@ public class SecurityConfig {
     static String[] permitAllUrls = {
             "/",
             "/index.html",
+            "/login.html",
             "/admin.html",
             "/waiter.html",
             "/api/v1/auth/**",

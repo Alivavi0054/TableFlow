@@ -29,7 +29,7 @@ public class OrderController {
     @PostMapping
     @PreAuthorize("hasRole('WAITER') or hasRole('ADMIN')")
     @Operation(summary = "Create a new order with table assignment")
-    public OrderResponse createOrder(@RequestBody @Valid CreateOrderRequest request) {
+    public OrderResponse createOrder(@RequestBody CreateOrderRequest request) {
         return orderService.createOrder(request.getTableId());
     }
 

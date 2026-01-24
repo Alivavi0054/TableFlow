@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş səhifəsi</title>
+
+
+    <style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: #f4f6f8;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-box {
+        background: #ffffff;
+        width: 350px;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .login-box h1 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .login-box input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    .login-box input:focus {
+        outline: none;
+        border-color: #1976d2;
+    }
+
+    .login-box button {
+        width: 100%;
+        padding: 10px;
+        background-color: #1976d2;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .login-box button:hover {
+        background-color: #155fa0;
+    }
+
+    .login-box a {
+        display: block;
+        margin-top: 12px;
+        text-decoration: none;
+        color: #1976d2;
+        font-size: 14px;
+    }
+
+    .login-box a:hover {
+        text-decoration: underline;
+    }
+
+    #result {
+        margin-top: 15px;
+        font-size: 14px;
+    }
+</style>
+
+
+</head>
+<body>
+
+    <div class="login-box">
+        <h1>Giriş</h1>
+
+        <input type="text" id="username" placeholder="İstifadəçi adı">
+        <input type="password" id="password" placeholder="Şifrə">
+
+        <button onclick="login()">Giriş et</button><br>
+        <a href="customerRegister.html">Hesabınız yoxdur?</a>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function login() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            const request = {
+                username: username,
+                password: password
+            };
+
+            const response = await fetch("http://localhost:8080/api/auth/login", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(request)
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                localStorage.setItem("accessToken", data.accessToken);
+                localStorage.setItem("username", data.username);
+                localStorage.setItem("role", data.role);
+                document.getElementById("result").style.color = "green";
+                document.getElementById("result").innerText = "Uğurla hesaba giriş edildi";
+                if (data.role === "ROLE_RESTAURANT_ADMIN") {
+                    window.location.href = "admin.html";
+                } else if (data.role === "ROLE_WAITER") {
+                    window.location.href = "waiter.html";
+                } else {
+                    window.location.href = "main.html";
+                }
+            } else {
+                document.getElementById("result").style.color = "red";
+                document.getElementById("result").innerText = data.message;
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -68,9 +68,13 @@ public class AuthService {
         String accessToken = jwtUtil.generateAccessToken(user);
 
         String role = user.getAuthorities().stream()
-                .findFirst()
                 .map(auth -> auth.getAuthority())
-                .orElse("ROLE_USER");
+                .filter(auth -> auth.equals("ROLE_RESTAURANT_ADMIN") || auth.equals("ROLE_WAITER"))
+                .findFirst()
+                .orElse(user.getAuthorities().stream()
+                        .findFirst()
+                        .map(auth -> auth.getAuthority())
+                        .orElse("ROLE_USER"));
 
         return new LoginResponse(request.getUsername(), accessToken, role);
     }
