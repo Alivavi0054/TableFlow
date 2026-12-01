@@ -1,4 +1,4 @@
-# Restaurant Services Website
+# TableFlow — Restaurant Ordering & Table Management
 
 ![Restaurant Services](docs/banner.png)
 
